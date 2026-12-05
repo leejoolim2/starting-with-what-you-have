@@ -1,5 +1,6 @@
 suppressMessages(library(QCA))
-d <- read.csv("/home/claude/repo/starting-with-what-you-have/ch06-fsqca/data/upgrading_cities.csv")
+# run from the repository root:  Rscript docs/cross_validate_fsqca.R
+d <- read.csv(file.path("ch06-fsqca", "data", "upgrading_cities.csv"))
 CONDS <- c("tenure","finance","participation","capacity")
 
 # same calibration anchors as the book: full_in 8, crossover 5, full_out 2

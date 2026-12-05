@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/30484775/README.md)
 # Starting With What You Have
 
 Code and data for *Starting With What You Have: Quantitative and Spatial Methods for Urban Research in the Global South* by Joolim Lee, PhD.
@@ -27,7 +26,7 @@ python ch04-spatial-statistics/spatial_hotspots.py
 |---|---|---|
 | `ch04-spatial-statistics/` | 4 | Moran's I, LISA, Getis-Ord Gi* |
 | `ch05-gwr-mgwr/` | 5 | Geographically weighted regression |
-| `ch06-fsqca/` | 6 | Fuzzy-set QCA (first Python implementation) |
+| `ch06-fsqca/` | 6 | Fuzzy-set QCA (Python implementation, cross-validated against R `QCA` 3.25.3) |
 | `ch07-remote-sensing/` | 7 | Spectral indices, classification, land surface temperature |
 | `ch08-vgi-osm/` | 8 | OpenStreetMap completeness and bias correction |
 | `ch09-ahp-family/` | 9 | AHP, ANP, fuzzy AHP, IPA |
@@ -56,7 +55,7 @@ Every figure quoted in the book comes from this code. Random seeds are fixed and
 
 ## Verification status
 
-Results are reproduced by running the code. Cross-validation against established reference software is in progress and tracked in `docs/verification.md`. Notably, `ch06-fsqca/fsqca.py` has not yet been checked against fsQCA 4.x or R's `QCA` package; the book says so, and this repository will carry the comparison when it is done.
+Results are reproduced by running the code. Cross-validation against established reference software is in progress and tracked in `docs/verification.md`. `ch06-fsqca/fsqca.py` has been cross-validated against R's `QCA` package (version 3.25.3; script in `docs/cross_validate_fsqca.R`), agreeing to three decimal places. Comparison with the fsQCA 4.x desktop application has not yet been done.
 
 ## A note on how this was built
 

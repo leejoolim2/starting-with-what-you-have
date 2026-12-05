@@ -1,10 +1,10 @@
 """
 mcdm_toolkit.py
 ---------------
-Global South Urban Methods — Chapter 8 companion module.
+Global South Urban Methods — Chapter 9 companion module.
 AHP, group AHP, fuzzy-AHP (Buckley geometric mean), ANP, and IPA.
 
-Written so every step can be checked by hand against §8.4.
+Written so every step can be checked by hand against §9.4.
 
     python mcdm_toolkit.py
 """

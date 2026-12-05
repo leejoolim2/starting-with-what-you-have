@@ -1,7 +1,7 @@
 """
 spatial_hotspots.py
 -------------------
-Global South Urban Methods — Chapter 3 companion module.
+Global South Urban Methods — Chapter 4 companion module.
 Global Moran's I, LISA, and Getis-Ord Gi* in one reusable pipeline.
 
 Usage:
@@ -12,6 +12,7 @@ Requires: geopandas, libpysal, esda, matplotlib, mapclassify, statsmodels
 import sys
 import geopandas as gpd
 from libpysal import weights
+import numpy as np
 from esda.moran import Moran, Moran_Local
 from esda.getisord import G_Local
 from statsmodels.stats.multitest import multipletests
@@ -40,14 +41,15 @@ def build_weights(gdf, kind="queen", k=6):
     return w
 
 
-def global_moran(gdf, col, w, perms=999):
+def global_moran(gdf, col, w, perms=999, seed=42):
+    np.random.seed(seed)  # pseudo p-values depend on the permutation draw
     mi = Moran(gdf[col], w, permutations=perms)
     print(f"Global Moran's I = {mi.I:.3f}  (pseudo p = {mi.p_sim:.3f})")
     return mi
 
 
-def lisa(gdf, col, w, perms=999, fdr=True):
-    lm = Moran_Local(gdf[col], w, permutations=perms)
+def lisa(gdf, col, w, perms=999, fdr=True, seed=42):
+    lm = Moran_Local(gdf[col], w, permutations=perms, seed=seed)
     gdf["lisa_q"] = lm.q               # 1=HH 2=LH 3=LL 4=HL
     sig = lm.p_sim < 0.05
     if fdr:
@@ -60,8 +62,8 @@ def lisa(gdf, col, w, perms=999, fdr=True):
     return gdf
 
 
-def getis_gi_star(gdf, col, w, perms=999):
-    gi = G_Local(gdf[col], w, star=True, permutations=perms)
+def getis_gi_star(gdf, col, w, perms=999, seed=42):
+    gi = G_Local(gdf[col], w, star=True, permutations=perms, seed=seed)
     gdf["gi_z"] = gi.Zs
     def band(z):
         if z > 2.58: return "Hot 99%"

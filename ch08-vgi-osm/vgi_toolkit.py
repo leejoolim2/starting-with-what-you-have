@@ -1,7 +1,7 @@
 """
 vgi_toolkit.py
 --------------
-Global South Urban Methods — Chapter 7 companion module.
+Global South Urban Methods — Chapter 8 companion module.
 Volunteered geographic information (OSM) for urban analysis, with the
 completeness/bias assessment that must precede any substantive use.
 
@@ -35,7 +35,7 @@ def intrinsic_quality(buildings, zones, zone_col="zone_id"):
 def extrinsic_completeness(buildings, reference, zones, zone_col="zone_id",
                            ref_col="buildings_true"):
     """Compare OSM counts against an independent reference (census, GHSL,
-    imagery-derived counts from Chapter 6). This is the defensible method."""
+    imagery-derived counts from Chapter 7). This is the defensible method."""
     obs = buildings.groupby(zone_col).size().rename("n_osm")
     df = (zones[[zone_col]].merge(obs, on=zone_col, how="left").fillna(0)
           .merge(reference[[zone_col, ref_col]], on=zone_col, how="left"))
@@ -101,6 +101,26 @@ def nearest_facility(zones, pois, amenity=None, zone_col="zone_id"):
 
 
 # ======================================================== 4. BIAS CORRECTION
+def estimate_completeness(intr, ref_sample, proxy="attribute_completeness",
+                          zone_col="zone_id", ref_col="buildings_true",
+                          clip=(0.05, 1.0)):
+    """Estimate completeness for every zone from an intrinsic proxy.
+
+    `intr` is the output of intrinsic_quality() for all zones. `ref_sample`
+    holds an independent reference count (census block, imagery digitisation,
+    field count) for a FEW zones only. Completeness is measured on those
+    zones, regressed (OLS) on the proxy, and predicted for every zone.
+    The reference zones are the only place the fit can be checked; report
+    the error there. Returns a numpy array aligned with `intr`.
+    """
+    cal = intr.merge(ref_sample[[zone_col, ref_col]], on=zone_col, how="inner")
+    y = cal["n_features"] / cal[ref_col]
+    A = np.c_[np.ones(len(cal)), cal[proxy]]
+    beta = np.linalg.lstsq(A, y, rcond=None)[0]
+    c_hat = beta[0] + beta[1] * intr[proxy].to_numpy(float)
+    return np.clip(c_hat, *clip)
+
+
 def adjust_for_completeness(values, completeness, floor=0.2):
     """Scale an OSM-derived count by estimated completeness.
 

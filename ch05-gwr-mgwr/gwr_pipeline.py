@@ -1,7 +1,7 @@
 """
 gwr_pipeline.py
 ---------------
-Global South Urban Methods — Chapter 4 companion module.
+Global South Urban Methods — Chapter 5 companion module.
 OLS -> GWR -> MGWR comparison in one reusable pipeline.
 
 Usage:

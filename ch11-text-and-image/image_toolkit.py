@@ -1,7 +1,7 @@
 """
 image_toolkit.py
 ----------------
-Global South Urban Methods — Chapter 10 (image half).
+Global South Urban Methods — Chapter 11 (image half).
 Street-view analysis that runs on a laptop with no GPU: the Green View Index,
 simple colour/texture features, and a classical classifier.
 
@@ -25,7 +25,7 @@ def green_view_index(path_or_arr, exg_threshold=12):
 
     Uses Excess Green (ExG = 2G - R - B), a standard vegetation index for
     ordinary RGB photographs where no near-infrared band exists. This is the
-    same logic as NDVI in Chapter 6, adapted to a consumer camera.
+    same logic as NDVI in Chapter 7, adapted to a consumer camera.
     """
     a = np.asarray(Image.open(path_or_arr) if isinstance(path_or_arr, str)
                    else path_or_arr, float)

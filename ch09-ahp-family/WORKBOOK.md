@@ -6,4 +6,4 @@ Chapter 9 describes a spreadsheet workbook that performs the whole AHP procedure
 
 The English workbook will be added here once its labels are translated and its formulas re-verified against the Python implementation. The verification standard is the one the Korean edition already met: 197 live formulas checked cell by cell against `mcdm_toolkit.py` and agreeing to five decimal places.
 
-Until then, `mcdm_toolkit.py` in this directory performs the same calculations, and section 9.4-C of the book documents the route through the free fsQCA-style graphical tools.
+Until then, `mcdm_toolkit.py` in this directory performs the same calculations, and section 9.4-C of the book describes the workbook route; until the workbook is added, use `mcdm_toolkit.py` (Route B in the book).

@@ -11,7 +11,7 @@ the book, not in the reader's environment, and is reported as such.
 import warnings; warnings.filterwarnings("ignore")
 import sys, os, numpy as np, pandas as pd
 
-R = "/home/claude/repo/starting-with-what-you-have"
+R = os.path.dirname(os.path.abspath(__file__))  # repository root, wherever it is cloned
 results = []
 
 
@@ -104,6 +104,17 @@ def ch08():
     contrib = b.groupby("zone_id").n_contributors.mean().reindex(d.index)
     check("8", "contributor count vs completeness r",
           np.corrcoef(contrib, d.completeness)[0, 1], 0.959, tol=0.03)
+    # Step 6 (revised printing, December 2026): completeness estimated from a proxy calibrated
+    # on six reference zones (two per type), not from the full ground truth.
+    import vgi_toolkit as v
+    z = gpd.read_file(f"{R}/ch08-vgi-osm/data/zones.geojson")
+    intr = v.intrinsic_quality(b, z)
+    ref_sample = gt.groupby("zone_type").head(2)
+    c_hat = v.estimate_completeness(intr, ref_sample, proxy="attribute_completeness")
+    adj = v.adjust_for_completeness(intr["n_features"], c_hat)
+    k = intr.assign(adj=adj).merge(gt, on="zone_id").groupby("zone_type").adj.mean()
+    for zt, label, exp in [(0, "central", 512), (1, "formal periphery", 183), (2, "informal", 632)]:
+        check("8", f"corrected count, {label}", k[zt], exp, tol=1.0)
 
 
 # ---------------------------------------------------------------- Chapter 9

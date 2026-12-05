@@ -1,7 +1,7 @@
 """
 rs_toolkit.py
 -------------
-Global South Urban Methods — Chapter 6 companion module.
+Global South Urban Methods — Chapter 7 companion module.
 Landsat Collection-2 Level-2 processing: scaling, spectral indices,
 land surface temperature, supervised classification, change detection,
 and surface urban heat island (SUHI) statistics.
@@ -116,7 +116,7 @@ def suhi(lst_c, lc, urban_classes, rural_classes):
 
 
 def zonal_stats(values, zones):
-    """Mean of `values` per integer zone id — the bridge to Chapter 3."""
+    """Mean of `values` per integer zone id — the bridge to Chapter 4."""
     import pandas as pd
     return pd.DataFrame([{"zone": int(z),
                           "mean": round(float(values[zones == z].mean()), 3),

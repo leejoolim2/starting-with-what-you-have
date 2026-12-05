@@ -1,7 +1,7 @@
 """
 text_toolkit.py
 ---------------
-Global South Urban Methods — Chapter 10 (text half).
+Global South Urban Methods — Chapter 11 (text half).
 Classifying and topic-modelling urban text when you do not have a large,
 clean, well-resourced corpus.
 

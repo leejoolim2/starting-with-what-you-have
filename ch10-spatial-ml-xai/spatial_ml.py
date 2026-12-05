@@ -1,7 +1,7 @@
 """
 spatial_ml.py
 -------------
-Global South Urban Methods — Chapter 9 companion module.
+Global South Urban Methods — Chapter 10 companion module.
 Tree-based spatial models with honest validation and SHAP interpretation.
 
 The single most important function here is `spatial_block_cv`. Random k-fold
@@ -116,7 +116,7 @@ def shap_values(model, X, feature_names, max_display=None):
 
 def local_shap_map(sv, feature_names, feature, coords):
     """Per-location SHAP for one feature — the ML analogue of a GWR
-    local coefficient surface (Chapter 4)."""
+    local coefficient surface (Chapter 5)."""
     j = list(feature_names).index(feature)
     xy = np.asarray(coords, float)
     return pd.DataFrame({"x": xy[:, 0], "y": xy[:, 1],

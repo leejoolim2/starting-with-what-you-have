@@ -15,7 +15,7 @@ networkx>=3.2
 
 # Machine learning (Chapters 10, 11)
 scikit-learn>=1.4
-xgboost>=2.0
+xgboost>=2.0   # book values (Ch. 10) computed with xgboost 3.4.1; other versions may differ in the third decimal
 shap>=0.44
 
 # Images (Chapter 11)

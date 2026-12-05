@@ -1,13 +1,13 @@
 """
 fsqca.py
 --------
-Global South Urban Methods — Chapter 5 companion module.
+Global South Urban Methods — Chapter 6 companion module.
 A transparent, dependency-light fuzzy-set QCA implementation:
 calibration, set operations, necessity, truth table, sufficiency,
 and Boolean minimisation (complex/conservative solution).
 
 Written to be *readable* rather than fast — every step mirrors the
-procedure described in §5.4 so you can check the arithmetic by hand.
+procedure described in §6.4 so you can check the arithmetic by hand.
 
 Usage:
     import fsqca
